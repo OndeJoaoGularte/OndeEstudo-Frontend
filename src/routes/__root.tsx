@@ -4,7 +4,7 @@ import { Footer } from '../components/layout/footer/Footer';
 
 export const Route = createRootRoute({
   component: () => (
-    <div className="min-h-screen bg-base-100 flex flex-col">
+    <div className="min-h-screen bg-base-200 flex flex-col">
       <Header />
       <div className="flex-1">
         {/* O <Outlet /> é onde o conteúdo das rotas será renderizado */}

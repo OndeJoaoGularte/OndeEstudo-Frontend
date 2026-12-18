@@ -4,12 +4,15 @@ import { SubjectSidebar } from '../../components/layout/sidebars/SubjectSidebar'
 import { GradeCard } from '../../components/ui/cards/GradeCard';
 import type { Subject } from '../../types/entities';
 import { api } from '../../lib/api';
+import { getSubjectAreaTextColor } from '../../lib/brand';
+import { useBrandTheme } from '../../hooks/useBrandTheme';
 
 // O Tanstack Router mapeia o símbolo de dólar ($subjectId) para um parâmetro dinâmico na URL
 export const Route = createFileRoute('/materias/$subjectId/')({
     component: function SubjectPage() {
         // Extrai o ID da matéria atual diretamente da URL com 100% de Type Safety
         const { subjectId } = Route.useParams();
+        useBrandTheme();
 
         // Busca apenas os dados (com suas séries e unidades aninhadas) da matéria correspondente ao ID
         const { data: subject, isLoading, isError } = useQuery<Subject>({
@@ -62,7 +65,12 @@ export const Route = createFileRoute('/materias/$subjectId/')({
                             </ul>
                         </div>
                         {/* Título e Descrição da matéria */}
-                        <h1 className="text-3xl md:text-4xl font-bold text-primary mb-4">{subject.name}</h1>
+                        <h1
+                            className="text-3xl md:text-4xl font-bold text-primary mb-4"
+                            style={getSubjectAreaTextColor(subject.name) ? { color: getSubjectAreaTextColor(subject.name)! } : undefined}
+                        >
+                            {subject.name}
+                        </h1>
                         <p className="text-lg text-base-content/70 mb-10 leading-relaxed">{subject.longDescription}</p>
 
                         {/* Grid de Séries */}

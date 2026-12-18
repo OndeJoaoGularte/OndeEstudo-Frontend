@@ -38,7 +38,7 @@ export function GradeCard({ subject, grade }: GradeCardProps) {
                                 {grade.name}
                             </Link>
                             <div className="my-6">
-                                <Award className="w-20 h-20 text-warning drop-shadow-sm" strokeWidth={1.5} />
+                                <Award className="w-20 h-20 text-primary drop-shadow-sm" strokeWidth={1.5} />
                             </div>
                         </div>
 

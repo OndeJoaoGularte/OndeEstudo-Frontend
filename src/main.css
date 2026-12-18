@@ -1,10 +1,107 @@
 @import "tailwindcss";
 
-@plugin "daisyui/index.js" {
-  themes: all;
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "ondeestudo";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f2fa;
+  --color-base-300: #e7e7e7;
+  --color-base-content: #1b1b3a;
+  --color-primary: #9500ff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #7a00d1;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffe900;
+  --color-accent-content: #1b1b3a;
+  --color-neutral: #1b1b3a;
+  --color-neutral-content: #f4f2fa;
+  --color-info: #2f6bff;
+  --color-info-content: #ffffff;
+  --color-success: #12b76a;
+  --color-success-content: #ffffff;
+  --color-warning: #ff8a00;
+  --color-warning-content: #1b1b3a;
+  --color-error: #ff3562;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "ondeestudo-noite";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #242448;
+  --color-base-200: #1b1b3a;
+  --color-base-300: #2e2e52;
+  --color-base-content: #f4f2fa;
+  --color-primary: #9500ff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #c084ff;
+  --color-secondary-content: #1b1b3a;
+  --color-accent: #ffe900;
+  --color-accent-content: #1b1b3a;
+  --color-neutral: #12122a;
+  --color-neutral-content: #f4f2fa;
+  --color-info: #2f6bff;
+  --color-info-content: #ffffff;
+  --color-success: #12b76a;
+  --color-success-content: #ffffff;
+  --color-warning: #ff8a00;
+  --color-warning-content: #1b1b3a;
+  --color-error: #ff3562;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
 @theme {
-  --font-sans: "Nunito", sans-serif;
+  --font-sans: "Lexend", sans-serif;
+  --font-display: "Baloo 2", sans-serif;
   --radius-lg: 1rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .card-title,
+  .btn,
+  .menu-title {
+    font-family: var(--font-display);
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

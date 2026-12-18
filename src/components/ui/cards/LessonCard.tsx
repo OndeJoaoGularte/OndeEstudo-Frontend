@@ -20,7 +20,7 @@ const getBlockIcon = (type: BaseContentBlock['type']) => {
         case 'TEXT':
             return <BookOpen className="w-4 h-4 text-primary" />;
         case 'QUIZ':
-            return <CheckCircle className="w-4 h-4 text-accent" />;
+            return <CheckCircle className="w-4 h-4 text-primary" />;
         default:
             return null;
     }
@@ -81,7 +81,7 @@ export function LessonCard({ subject, grade, unit, lesson, index }: LessonCardPr
                                 )}
                                 {blocks.some((b) => b.type === 'QUIZ') && (
                                     <div className="tooltip tooltip-bottom" data-tip="Contém Exercícios">
-                                        <CheckCircle className="w-4 h-4 cursor-help hover:text-accent transition-colors" />
+                                        <CheckCircle className="w-4 h-4 cursor-help hover:text-primary transition-colors" />
                                     </div>
                                 )}
                             </div>

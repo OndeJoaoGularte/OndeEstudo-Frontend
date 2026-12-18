@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Search, User, Mail, Bell, LogOut, Settings, LayoutDashboard } from 'lucide-react';
-import logoSrc from '../../../assets/ondeestudo.png';
+import { BrandLogo } from '../../brand/BrandLogo';
 import { useAuthStore } from '../../../stores/useAuthStore';
 import { ThemeDropdown } from '../../ui/user/ThemeDropdown';
 
@@ -36,7 +36,7 @@ export function Topbar() {
     };
 
     return (
-        <div className="navbar bg-base-300/70 border-base-200 px-8">
+        <div className="navbar bg-base-100 px-4 md:px-8">
             {/* Barra de Pesquisa Expansível */}
             <div className="navbar-start">
                 <div
@@ -71,7 +71,7 @@ export function Topbar() {
             {/* Logo */}
             <div className="navbar-center">
                 <Link to="/" className="flex items-center">
-                    <img src={logoSrc} alt="Onde Estudo?" className="h-14 w-auto object-contain" />
+                    <BrandLogo className="h-14 w-auto object-contain" />
                 </Link>
             </div>
 

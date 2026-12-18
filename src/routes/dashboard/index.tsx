@@ -84,7 +84,7 @@ export const Route = createFileRoute('/dashboard/')({
 
                     <div className="card bg-base-100 border border-base-200 shadow-sm">
                         <div className="card-body p-5 flex flex-row items-center gap-4">
-                            <div className="p-3 bg-accent/10 text-accent rounded-xl">
+                            <div className="p-3 bg-primary/10 text-primary rounded-xl">
                                 <FileText className="w-8 h-8" />
                             </div>
                             <div>

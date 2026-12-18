@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import logoSrc from '../../../assets/ondeestudo.png';
+import { BrandLogo } from '../../brand/BrandLogo';
 
 export function Navbar() {
     return (
-        <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10 justify-center gap-x-12 md:gap-x-24 border-t border-base-300">
+        <footer data-theme="ondeestudo-noite" className="footer sm:footer-horizontal bg-base-200 text-base-content p-10 justify-center gap-x-12 md:gap-x-24">
             {/* Logo, Descrição e Redes Sociais */}
             <aside className="max-w-xs">
-                <img src={logoSrc} alt="Onde Estudo" className="h-14 w-auto object-contain mb-2" />
+                <BrandLogo forceDark className="h-16 w-auto object-contain mb-2" alt="Onde Estudo" />
                 <p className="text-base-content/80 text-sm leading-relaxed">
                     Plataforma de estudos focada em contribuir com o aprendizado básico de forma gratuita, intuitiva e moderna, estruturando seu conhecimento passo a passo.
                 </p>

@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, Link } from '@tanstack/react-router';
 import { ArrowLeft, Sparkles } from 'lucide-react';
-import logoSrc from '../assets/ondeestudo.png';
+import { BrandLogo } from '../components/brand/BrandLogo';
 
 export const Route = createFileRoute('/_auth')({
     component: function AuthLayout() {
@@ -18,7 +18,7 @@ export const Route = createFileRoute('/_auth')({
 
                     <div className="w-full max-w-md mx-auto mt-16 lg:mt-0 animate-in fade-in slide-in-from-bottom-4 duration-700">
                         <div className="lg:hidden mb-8">
-                            <img src={logoSrc} alt="Onde Estudo" className="h-12 w-auto object-contain" />
+                            <BrandLogo className="h-16 w-auto object-contain" alt="Onde Estudo" />
                         </div>
 
                         <Outlet />
@@ -26,19 +26,18 @@ export const Route = createFileRoute('/_auth')({
                 </div>
 
                 {/* Lado Decorativo */}
-                <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden flex-col items-center justify-center p-12 xl:p-24 border-l border-base-200">
+                <div data-theme="ondeestudo-noite" className="hidden lg:flex lg:w-1/2 relative overflow-hidden flex-col items-center justify-center p-12 xl:p-24 bg-base-200 text-base-content">
                     
-                    <div className="absolute inset-0 bg-linear-to-br from-primary/30 via-secondary/20 to-accent/30 opacity-70"></div>
+                    <div className="absolute inset-0 bg-linear-to-br from-primary/40 via-base-200 to-primary/20"></div>
                     
-                    <div className="absolute top-[-10%] right-[-10%] w-125 h-125 rounded-full bg-primary/40 blur-3xl opacity-60 mix-blend-multiply pointer-events-none"></div>
-                    <div className="absolute bottom-[-10%] left-[-10%] w-125 h-125 rounded-full bg-secondary/40 blur-3xl opacity-60 mix-blend-multiply pointer-events-none"></div>
-                    <div className="absolute top-[30%] left-[20%] w-75 h-75 rounded-full bg-accent/30 blur-3xl opacity-50 mix-blend-multiply pointer-events-none"></div>
+                    <div className="absolute top-[-10%] right-[-10%] w-125 h-125 rounded-full bg-primary/40 blur-3xl opacity-60 pointer-events-none"></div>
+                    <div className="absolute bottom-[-10%] left-[-10%] w-125 h-125 rounded-full bg-accent/20 blur-3xl opacity-50 pointer-events-none"></div>
 
                     {/* Card Flutuante */}
-                    <div className="relative z-9 w-full max-w-lg text-center flex flex-col items-center">
-                        <img src={logoSrc} alt="Onde Estudo" className="h-24 w-auto object-contain mb-8 drop-shadow-xl" />
+                    <div className="relative z-10 w-full max-w-lg text-center flex flex-col items-center">
+                        <BrandLogo forceDark className="h-28 w-auto object-contain mb-8" alt="Onde Estudo" />
 
-                        <div className="bg-base-100/70 backdrop-blur-xl border border-base-100/50 p-8 rounded-3xl shadow-2xl text-left transform hover:scale-[1.02] transition-transform duration-500">
+                        <div className="bg-base-100/80 backdrop-blur-xl border border-base-300 p-8 rounded-3xl shadow-2xl text-left transform hover:scale-[1.02] transition-transform duration-500">
                             <div className="flex items-center gap-3 mb-4 text-primary">
                                 <Sparkles className="w-6 h-6" />
                                 <h3 className="font-bold text-xl text-base-content">Sua central de estudos.</h3>
@@ -50,8 +49,8 @@ export const Route = createFileRoute('/_auth')({
 
                             <div className="flex items-center gap-4">
                                 <div className="avatar">
-                                    <div className="w-12 h-12 rounded-full ring ring-primary bg-neutral flex items-center justify-center p-1.5 shadow-md">
-                                        <img src="/ondeestudologo.png" alt="Equipe Onde Estudo" className="object-contain" />
+                                    <div className="w-12 h-12 rounded-full ring ring-primary bg-primary flex items-center justify-center p-1.5 shadow-md">
+                                        <BrandLogo kind="symbol" forceDark className="object-contain" alt="Equipe Onde Estudo" />
                                     </div>
                                 </div>
                                 <div className="flex flex-col">

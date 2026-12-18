@@ -2,6 +2,8 @@ import { Link } from '@tanstack/react-router';
 import type { Subject } from '../../../types/entities';
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { getSubjectAreaTextColor } from '../../../lib/brand';
+import { useBrandTheme } from '../../../hooks/useBrandTheme';
 
 // Interface para definir que este componente espera receber um objeto matéria
 interface SubjectSidebarProps {
@@ -10,6 +12,7 @@ interface SubjectSidebarProps {
 
 export function SubjectSidebar({ subject }: SubjectSidebarProps) {
     // Pega a lista de séries do objeto matéria e a ordena baseada no orderIndex
+    useBrandTheme();
     const grades = [...(subject.grades || [])].sort((a, b) => a.orderIndex - b.orderIndex);
 
     // Gerenciamento de estado para o Accordion. Guarda um Record em que a chave é o ID da série e o valor é booleano, sendo true para aberto e false para fechado
@@ -27,7 +30,12 @@ export function SubjectSidebar({ subject }: SubjectSidebarProps) {
         <aside className="sticky top-40 h-[80vh] overflow-y-auto border-r border-base-200 pr-4 hide-scrollbar">
             {/* Cabeçalho */}
             <div className="p-2 mb-2">
-                <h2 className="text-2xl font-bold text-base-content">{subject.name}</h2>
+                <h2
+                    className="text-2xl font-bold text-base-content"
+                    style={getSubjectAreaTextColor(subject.name) ? { color: getSubjectAreaTextColor(subject.name)! } : undefined}
+                >
+                    {subject.name}
+                </h2>
             </div>
 
             <hr className="border-base-300 mb-4 mx-1" />

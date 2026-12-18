@@ -198,9 +198,9 @@ export const Route = createFileRoute('/dashboard/series')({
 
                         <div
                             onClick={handleCreateClick}
-                            className="card border-2 border-dashed border-accent bg-accent/5 text-accent hover:bg-accent/10 hover:border-accent cursor-pointer transition-all duration-300 rounded-2xl flex flex-col items-center justify-center min-h-40 p-6 text-center group hover:-translate-y-1 hover:shadow-md"
+                            className="card border-2 border-dashed border-primary bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary cursor-pointer transition-all duration-300 rounded-2xl flex flex-col items-center justify-center min-h-40 p-6 text-center group hover:-translate-y-1 hover:shadow-md"
                         >
-                            <div className="p-4 rounded-full bg-accent/10 text-accent mb-3 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                            <div className="p-4 rounded-full bg-primary/10 text-primary mb-3 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                                 <Plus className="w-8 h-8" strokeWidth={2.5} />
                             </div>
                             <span className="font-bold text-base tracking-wide">Nova Série</span>
@@ -221,7 +221,7 @@ export const Route = createFileRoute('/dashboard/series')({
                         </button>
 
                         <div className="flex items-center gap-3 mb-6">
-                            <div className="p-2.5 bg-accent/10 text-accent rounded-xl">
+                            <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
                                 {editingId ? <Edit3 className="w-6 h-6" /> : <Layers className="w-6 h-6" />}
                             </div>
                             <div>
@@ -297,7 +297,7 @@ export const Route = createFileRoute('/dashboard/series')({
                                 </button>
                                 <button
                                     type="submit"
-                                    className="btn btn-accent text-accent-content font-bold px-6 rounded-xl shadow-sm hover:shadow-md transition-all"
+                                    className="btn btn-primary text-primary-content font-bold px-6 rounded-xl shadow-sm hover:shadow-md transition-all"
                                     disabled={isSubmitting}
                                 >
                                     {isSubmitting ? (

@@ -18,7 +18,7 @@ const getBlockIcon = (type: BaseContentBlock['type']) => {
         case 'TEXT':
             return <BookOpen className="w-4 h-4 text-primary shrink-0" />;
         case 'QUIZ':
-            return <CheckCircle className="w-4 h-4 text-accent shrink-0" />;
+            return <CheckCircle className="w-4 h-4 text-primary shrink-0" />;
         default:
             return null;
     }

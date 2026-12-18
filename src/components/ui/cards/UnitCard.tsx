@@ -39,7 +39,7 @@ export function UnitCard({ subject, grade, unit }: UnitCardProps) {
                                 {unit.title}
                             </Link>
                             <div className="my-6">
-                                <Layers className="w-20 h-20 text-accent drop-shadow-sm" strokeWidth={1.5} />
+                                <Layers className="w-20 h-20 text-primary drop-shadow-sm" strokeWidth={1.5} />
                             </div>
                         </div>
 

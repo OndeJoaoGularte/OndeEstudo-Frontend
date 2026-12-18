@@ -2,6 +2,8 @@ import * as React from 'react';
 import { Link } from '@tanstack/react-router';
 import { ChevronDown } from 'lucide-react';
 import type { Subject } from '../../../types/entities';
+import { getSubjectArea, getSubjectAreaTextColor } from '../../../lib/brand';
+import { useBrandTheme } from '../../../hooks/useBrandTheme';
 
 // Interface para definir que este componente espera receber um objeto matéria
 interface SubjectCardProps {
@@ -22,16 +24,26 @@ export function SubjectCard({ subject }: SubjectCardProps) {
 
     // Soma o total de unidades de todas as séries da matéria para exibir no card
     const totalUnits = grades.reduce((acc, grade) => acc + (grade.units?.length || 0), 0);
+    useBrandTheme();
+    const area = getSubjectArea(subject.name);
+    const areaText = getSubjectAreaTextColor(subject.name);
 
     return (
-        <div className="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 h-full flex flex-col rounded-2xl">
+        <div className="card bg-base-100 border border-base-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 h-full flex flex-col rounded-2xl overflow-hidden">
+            {area && <div className="h-1.5 w-full" style={{ backgroundColor: area.color }} />}
             <div className="card-body p-5 sm:p-6 flex flex-col h-full">
                 {/* Cabeçalho do Card */}
                 <div className="flex flex-col gap-1 items-start mb-2">
+                    {area && (
+                        <span className="text-xs font-medium uppercase tracking-wider" style={{ color: areaText ?? area.text }}>
+                            {area.label}
+                        </span>
+                    )}
                     <Link
                         to="/materias/$subjectId"
                         params={{ subjectId: subject.id }}
-                        className="card-title text-primary hover:text-secondary transition-colors duration-300 hover:underline"
+                        className="card-title hover:text-primary transition-colors duration-300 hover:underline"
+                        style={areaText ? { color: areaText } : undefined}
                     >
                         {subject.name}
                     </Link>
